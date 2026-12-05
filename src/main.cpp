@@ -3,7 +3,7 @@
 #include <SPI.h>
 
 #define DEBUG_SERIAL 0 // 1 to enable serial (CAN H2) debugging print statements
-#define DEBUG_THROTTLE 0 // 1 to enable throttle debugging print statements
+#define DEBUG_THROTTLE 1 // 1 to enable throttle debugging print statements
 #define DEBUG_H2_FORCED_OFF 0 // 0 for normal operation, 1 to force H2 off to allow for testing of throttle
 
 //Pins
@@ -43,7 +43,7 @@ typedef uint8_t CanBuffer[8];
 
 void throttleHandle();
 void canHandle();
-void digiPotWrite(pin_size_t cs, uint8_t step);
+void digiPotWrite(uint8_t cs, uint8_t step);
 
 int static a = 0;
 
@@ -80,7 +80,7 @@ String getErrorDescription(int errorCode){
 }
 
 void setup() {
-  if(DEBUG_SERIAL){
+  if(DEBUG_SERIAL || DEBUG_THROTTLE){
   Serial.begin(9600);
   }
   // Pins
@@ -181,7 +181,7 @@ void throttleHandle(){
 // Change a digitpot to a certain step
 // cs: which cs to enable
 // step: scale the resistance from 0 - 128
-void digiPotWrite(pin_size_t cs, uint8_t step){
+void digiPotWrite(uint8_t cs, uint8_t step){
   digitalWrite(cs, LOW);
 
   SPI.transfer(0x00);
